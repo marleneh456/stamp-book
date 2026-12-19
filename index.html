@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stamp Book</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div><h1>Stamp Book</h1><p>Your little collection of memories</p></div></div><div class="header-actions"><span id="saveStatus" role="status">Ready</span><button id="download" class="primary">↓ Download page</button><button id="backupBtn" title="Back up all pages">Backup</button><button id="restoreBtn">Restore</button></div></header>
+<main class="workspace">
+<section class="book-area" aria-label="Stamp book">
+<div class="book-tools"><div class="page-nav"><button id="prev" aria-label="Previous page">‹</button><span id="pageCount">Page 1 of 1</span><button id="next" aria-label="Next page">›</button></div><div class="page-actions"><button id="addPage">+ Add page</button><button id="deletePage" class="danger">Delete page</button></div></div>
+<div class="paper" id="paper"><div class="paper-head"><input id="pageTitle" aria-label="Page title" maxlength="80" placeholder="Untitled collection"><span id="filledCount">0 / 20</span></div><div id="stamps" class="stamps"></div><div class="paper-foot"><span>MY STAMP COLLECTION</span><span id="pageNum">01</span></div></div>
+<p class="hint">Select a stamp to add an image. Drag an image to reposition it inside the stamp.</p>
+</section>
+<aside class="editor" aria-label="Stamp editor">
+<div class="editor-heading"><div><h2>Stamp editor</h2><p id="selectedLabel">Stamp 1</p></div><span id="editorBadge" class="badge">Empty</span></div>
+<div id="preview" class="preview"></div>
+<button id="upload" class="primary full">+ Add image</button><input type="file" id="imageFile" accept="image/*" hidden>
+<p class="small-hint">Choose a photo or paste one from your clipboard.</p>
+<hr>
+<div class="control"><label for="fitMode">Image fit</label><div class="seg" id="fitMode"><button data-fit="cover" class="active">Fill</button><button data-fit="contain">Fit</button></div></div>
+<div class="control"><div class="label-row"><label for="zoom">Resize</label><output id="zoomVal">100%</output></div><input type="range" id="zoom" min="25" max="400" value="100" step="1"></div>
+<div class="control"><div class="label-row"><label for="offsetX">Horizontal position</label><output id="xVal">0%</output></div><input type="range" id="offsetX" min="-100" max="100" value="0"></div>
+<div class="control"><div class="label-row"><label for="offsetY">Vertical position</label><output id="yVal">0%</output></div><input type="range" id="offsetY" min="-100" max="100" value="0"></div>
+<div class="control"><label for="bgColor">Stamp background</label><div class="color-row"><input type="color" id="bgColor" value="#ffffff"><span id="colorVal">#FFFFFF</span><button id="clearBg">Reset</button></div></div>
+<div class="control"><label for="pageColor">Page background</label><div class="color-row"><input type="color" id="pageColor" value="#fffdf7"><span id="pageColorVal">#FFFDF7</span><button id="clearPageBg">Reset</button></div></div>
+<hr><div class="bottom-actions"><button id="resetImage">Reset image</button><button id="removeImage" class="danger">Remove image</button></div>
+<p id="feedback" class="feedback" role="status"></p>
+</aside>
+</main>
+<input type="file" id="backupFile" accept=".json,application/json" hidden>
+<dialog id="confirmDialog"><form method="dialog"><h2 id="confirmTitle">Confirm</h2><p id="confirmText"></p><div class="dialog-actions"><button value="cancel">Cancel</button><button value="yes" class="primary">Confirm</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
