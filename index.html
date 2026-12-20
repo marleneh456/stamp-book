@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stamp Book</title><link rel="stylesheet" href="style.css">
+<title>Stamp Book</title><link rel="stylesheet" href="style.css?v=sync-1"><link rel="stylesheet" href="device-sync.css?v=sync-1">
 </head>
 <body>
-<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div><h1>Stamp Book</h1><p>Your little collection of memories</p></div></div><div class="header-actions"><span id="saveStatus" role="status">Ready</span><button id="download" class="primary">↓ Download page</button><button id="backupBtn" title="Back up all pages">Backup</button><button id="restoreBtn">Restore</button></div></header>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div><h1>Stamp Book</h1><p>Your little collection of memories</p></div></div><div class="header-actions"><span id="saveStatus" role="status">Ready</span><button id="download" class="primary">↓ Download page</button><button class="ds-open">Device Sync</button><button id="storageManager">Storage Manager</button><button id="backupBtn" hidden>Backup</button><button id="restoreBtn" hidden>Restore</button></div></header>
 <main class="workspace">
 <section class="book-area" aria-label="Stamp book">
 <div class="book-tools"><div class="page-nav"><button id="prev" aria-label="Previous page">‹</button><span id="pageCount">Page 1 of 1</span><button id="next" aria-label="Next page">›</button></div><div class="page-actions"><button id="addPage">+ Add page</button><button id="deletePage" class="danger">Delete page</button></div></div>
@@ -30,5 +30,5 @@
 </main>
 <input type="file" id="backupFile" accept=".json,application/json" hidden>
 <dialog id="confirmDialog"><form method="dialog"><h2 id="confirmTitle">Confirm</h2><p id="confirmText"></p><div class="dialog-actions"><button value="cancel">Cancel</button><button value="yes" class="primary">Confirm</button></div></form></dialog>
-<script src="app.js"></script>
+<script src="app.js?v=sync-1"></script><script src="stamp-storage.js?v=sync-1"></script><script src="device-sync.js?v=sync-1"></script>
 </body></html>
