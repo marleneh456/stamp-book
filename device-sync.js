@@ -12,7 +12,7 @@ const encode=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(
 const decode=s=>{const raw=atob(s.replace(/\s/g,'')),b=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)b[i]=raw.charCodeAt(i);return b;};
 const status=s=>{$('status').textContent=s;const badge=document.querySelector?.('.app-name .offline');
  if(badge){let label=!navigator.onLine?'Offline':!conn?'Local':conflict?'Conflict':/^(Synced|Up to date)/.test(s)?'Synced':/^(Checking|Uploading|Downloading|Publishing|Saving)/.test(s)?'Syncing':'Online';badge.textContent=label;badge.dataset.syncState=label.toLowerCase();badge.title=s;}
- document.querySelectorAll('.ds-open').forEach(b=>{b.textContent='Device Sync'+(conflict?' (!)':conn?' •':'');b.title=s;});};
+ document.querySelectorAll('.ds-open').forEach(b=>{const label='Device Sync'+(conflict?' (!)':conn?' •':'');if(b.textContent!==label)b.textContent=label;b.title=s;});};
 function setBusy(v){busy=v;if(!v&&$('progress'))$('progress').hidden=true;for(const id of ['connect','disconnect','now','local','remote','upload','download','backup','restore'])$(id).disabled=v;}
 function setConflict(v){conflict=v;$('conflict').hidden=!v;}
 function progress(done,total){

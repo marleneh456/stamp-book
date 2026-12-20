@@ -1,3 +1,5 @@
+UPDATE: Fixed split-screen toolbar layout, reserved save-status space, and reduced redundant save and preview updates while editing. Existing data format and GitHub settings unchanged.
+
 STAMP BOOK — DEVICE SYNCHRONIZATION AND STORAGE MANAGER
 
 GET STARTED
